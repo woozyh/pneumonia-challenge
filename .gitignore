@@ -211,5 +211,5 @@ __marimo__/
 ./dataset/*.dcm
 
 # avoiding the /proposal
-./proposal/
-./proposal/*
+proposal/
+proposal/**
