@@ -1,16 +1,29 @@
 #!/usr/bin/python3.12.3
 
 
-from os                 import path, listdir
-from cv2                import imread, imwrite, resize, IMREAD_GRAYSCALE
-from json               import load
-from numpy              import frombuffer, uint8
-from shutil             import move
 from concurrent.futures import ThreadPoolExecutor
+from shutil             import move
+from json               import load
+from os    import (
+    path,
+    listdir,
+)
+from cv2   import (
+    imread,
+    imwrite,
+    resize,
+    IMREAD_GRAYSCALE
+)
 
 
 class DicomToJpg(object):
-    """ Converting dicom with compressed jpg content to jpg. """
+    """
+    Converting dicom with compressed png content to png.
+
+    :meme: __file__ must be dicomToPng, since compressed
+    content is png not jpg which mentioned wrongly on doc
+    by maker.
+    """
 
     ANNOTATION_LABELS: dict = {
         4: "normal",
