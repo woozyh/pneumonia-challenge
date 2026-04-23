@@ -2,17 +2,21 @@
 
 try:
 
-    from pandas.core.generic import NDFrameT
-    from concurrent.futures  import ThreadPoolExecutor
-    from numpy.typing        import NDArray
-    from threading           import Lock
-    from psutil              import cpu_count
-    from pandas              import DataFrame
-    from pickle              import dump
-    from numpy               import pad
-    from getData             import MetaData
-    from patentFreeFeatures  import ExtractFeature
-    from cuml                import decomposition
+    from sklearn.decomposition import PCA
+    from pandas.core.generic   import NDFrameT
+    from concurrent.futures    import ThreadPoolExecutor
+    from numpy.typing          import NDArray
+    from threading             import Lock
+    from psutil                import cpu_count
+    from pandas                import DataFrame
+    from pickle                import dump
+    from getData               import MetaData
+    from patentFreeFeatures    import ExtractFeature
+    from cuml                  import accel
+    from numpy                 import (
+        pad,
+        vstack,
+    )
 
 except ImportError as er:
     print(er)
@@ -30,8 +34,9 @@ class DF(object):
         :param path: The base path of cvfinal.
         :return:
         """
+        
+        accel.install()
 
-        self.pca: object = decomposition.PCA()
         self.lock: object = Lock()
         self.noCpus: int = cpu_count()
         self.basePath: str = path
@@ -50,9 +55,6 @@ class DF(object):
         
         for label in annotations:
 
-            self.DATA_FRAME = list()
-            self.featureDim = self.extractFeature.FEATURE_DIM.copy()
-
             noAnnotations: int = len(annotations[label])
             step: int = noAnnotations // self.noCpus
 
@@ -69,18 +71,7 @@ class DF(object):
                         else:
                             thread.submit(self.applyExtraction, fType, label, annotations[label][step*cpu:])
 
-                noFrames: int = len(self.DATA_FRAME)
-                index: int = noFrames // self.noCpus
-
-                with ThreadPoolExecutor(max_workers=self.noCpus) as thread:
-
-                    for cpu in range(self.noCpus):
-
-                        if cpu != (self.noCpus - 1):
-                            thread.submit(self.reduceSpace, fType, (index*cpu, index*(cpu+1)))
-                        else:
-                            thread.submit(self.reduceSpace, fType, (index*cpu, len(self.DATA_FRAME)))
-          
+                self.reduceSpace()
                 self.save(label, fType)
 
     def applyExtraction(self, fType: str, label: str, annotations: list[dict]) -> None:
@@ -103,60 +94,27 @@ class DF(object):
             self.DATA_FRAME.append(
                 {"feature": feature, "label": data}
             )
-            
-            self.setFeatureDim(fType, feature.shape)
-            
-    def setFeatureDim(self, fType: str, shape: tuple) -> None:
-        """
-        Setting the value related to feature dimension.
 
-        :param fType: The feature extraction type.
-        :param shape: The (width, height).
-        :return:
-        """
-
-        with self.lock:
-            self.featureDim[fType][0] = shape[0] if shape[0] > self.featureDim[fType][0] else self.featureDim[fType][0]
-            self.featureDim[fType][1] = shape[1] if shape[1] > self.featureDim[fType][1] else self.featureDim[fType][1]
-
-    def padding(self, maxDim: list[int, int], fSpace: NDArray) -> NDArray:
-        """
-        Apply padding due to the featureDim.
-
-        :param maxDim: The max dimension of featur space (maxSample, maxFeature).
-        :param fSpace: The feature space which the padding must be applied.
-        :return NDArray: The new padded array.
-        """
-
-        fSpaceDim: tuple = fSpace.shape
-
-        top: int = (maxDim[0] - fSpaceDim[0]) // 2
-        bottom: int = (maxDim[0] - fSpaceDim[0]) - top
-        left: int = (maxDim[1] - fSpaceDim[1]) // 2
-        right: int = (maxDim[1] - fSpaceDim[1]) - left
-
-        return pad(fSpace, pad_width=((top, bottom), (left, right)), mode="edge")
-
-    def reduceSpace(self, fType: str, fIndex: tuple[int, int]) -> NDArray:
+    def reduceSpace(self,) -> NDArray:
         """
         Reducing the feature space to avoid overfitting.
 
-        :param fType: The feature extraction type.
-        :param fIndex: The index of frame for current round of computation.
-        :return NDArray: Throw back the reduced feature space.
+        :param:
+        :return:
         """
 
         try:
 
-            for index in range(len(self.DATA_FRAME[fIndex[0]:fIndex[1]])):
+            print(f"Start reducing space on {len(self.DATA_FRAME)} datas.")
 
-                paddedFeatureSpace = self.padding(
-                    self.featureDim[fType],
-                    self.DATA_FRAME[index]["feature"],
-                )
+            self.DATA_FRAME = DataFrame(self.DATA_FRAME)
 
-                self.DATA_FRAME[index]["feature"] = self.pca.fit_transform(paddedFeatureSpace)
-                
+            features = vstack(self.DATA_FRAME["feature"])
+
+            reducedSpace = PCA().fit_transform(features)
+
+            self.DATA_FRAME["feature"] = list(reducedSpace)
+
         except Exception as er:
             print(er)
 
@@ -170,11 +128,11 @@ class DF(object):
         """
 
         with open(f"{self.basePath}/dataset/df/{label}{fType}.woozy", "wb") as persist:
-            dump(DataFrame(self.DATA_FRAME), persist)
+            dump(self.DATA_FRAME, persist)
 
-        del self.DATA_FRAME
-        del self.extractFeature.FEATURE_TYPES
-
+        # at the end of each iteration lets clean the memory
+        self.DATA_FRAME = []
+        
 if __name__ == "__main__":
 
     path = "/home/woozy/mine/cvfinal"
