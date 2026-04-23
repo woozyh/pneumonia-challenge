@@ -7,6 +7,7 @@ try:
     from sklearn.preprocessing import Normalizer
     from numpy                 import (
         prod,
+        zeros,
         array,
         median,
         histogram,
@@ -130,12 +131,12 @@ class ExtractFeature(object):
         result: NDArray = hog(
             self.readImage(path_),
             orientations=9,
-            pixels_per_cell=(32, 32),
+            pixels_per_cell=(64, 64),
             cells_per_block=(2, 2),
             feature_vector=True,
         ).reshape(1, -1)
 
-        return result if result is not None else result, data
+        return result.reshape(1, -1) if result is not None else zeros(1764).reshape(1, -1), data
 
     def ORB(self, label: str, patients: dict[str, str]) -> NDArray:
         """
@@ -156,7 +157,7 @@ class ExtractFeature(object):
             None,
         )
 
-        return median(result, axis=0) if result is not None else None, data
+        return median(result, axis=0).reshape(1, -1) if result is not None else zeros(32).reshape(1, -1), data
 
     def LBP(self, label: str, patients: dict[str, str]) -> NDArray:
         """
@@ -181,9 +182,9 @@ class ExtractFeature(object):
 
         n_bins = 59 # sicne the method is uniform
 
-        hist, _ = histogram(result, n_bins, range=(0,256))
+        hist, _ = histogram(result, n_bins, range=(0, 256))
 
-        return hist / hist.sum()  if result is not None else None, data
+        return (hist / hist.sum()).reshape(1, -1)  if result is not None else zeros(59).reshape(1, -1), data
 
     def BRISK(self, label: str, patients: dict[str, str]) -> NDArray:
         """
@@ -204,5 +205,5 @@ class ExtractFeature(object):
             None,
         )
 
-        return median(result, axis=0) if result is not None else None, data
+        return median(result, axis=0).reshape(1, -1) if result is not None else zeros(64).reshape(1, -1), data
     
