@@ -8,6 +8,8 @@ try:
     from numpy                 import (
         prod,
         array,
+        median,
+        histogram,
     )
     from skimage.feature       import (
         hog,
@@ -15,6 +17,8 @@ try:
     )
     from cv2                   import (
         imread,
+        filter2D,
+        medianBlur,
         warpAffine,
         ORB_create,
         BRISK_create,
@@ -44,6 +48,12 @@ class ExtractFeature(object):
         self.brisk = BRISK_create()
         self.basePath = basePath
 
+        self.LAPLACE_KERNEL: NDArray = array(
+            [[-1, -1, -1],
+             [-1,  9, -1],
+             [-1, -1, -1],]
+        )
+
         self.FEATURE_TYPES: dict[str, object] = {
             "ORB": self.ORB,
             "LBP": self.LBP,
@@ -72,10 +82,13 @@ class ExtractFeature(object):
             path_ = f"{self.basePath}/{imagePath}"
 
             if path.exists(path_):
-                return imread(
-                    filename=path_,
-                    flags=IMREAD_GRAYSCALE,
-                )
+
+                img = imread(path_, IMREAD_GRAYSCALE)
+                denoised = medianBlur(img, 5)
+                sharpened = filter2D(denoised, -1, self.LAPLACE_KERNEL)
+
+                return sharpened
+
             else:
                 raise Exception("Termination: Image path is not valid.")
 
@@ -116,10 +129,13 @@ class ExtractFeature(object):
 
         result: NDArray = hog(
             self.readImage(path_),
-            feature_vector=False,
-        )
+            orientations=9,
+            pixels_per_cell=(32, 32),
+            cells_per_block=(2, 2),
+            feature_vector=True,
+        ).reshape(1, -1)
 
-        return result.reshape(result.shape[0], prod(result.shape[1:])) if result is not None else array([[0,],]), data
+        return result if result is not None else result, data
 
     def ORB(self, label: str, patients: dict[str, str]) -> NDArray:
         """
@@ -140,7 +156,7 @@ class ExtractFeature(object):
             None,
         )
 
-        return result if result is not None else array([[0,],]), data
+        return median(result, axis=0) if result is not None else None, data
 
     def LBP(self, label: str, patients: dict[str, str]) -> NDArray:
         """
@@ -160,9 +176,14 @@ class ExtractFeature(object):
             self.readImage(path_),
             P=16,
             R=2,
+            method="uniform",
         )
 
-        return result if result is not None else array([[0,],]), data
+        n_bins = 59 # sicne the method is uniform
+
+        hist, _ = histogram(result, n_bins, range=(0,256))
+
+        return hist / hist.sum()  if result is not None else None, data
 
     def BRISK(self, label: str, patients: dict[str, str]) -> NDArray:
         """
@@ -183,5 +204,5 @@ class ExtractFeature(object):
             None,
         )
 
-        return result if result is not None else array([[0,],]), data
+        return median(result, axis=0) if result is not None else None, data
     
