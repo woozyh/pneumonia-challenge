@@ -25,6 +25,15 @@ except ImportError as er:
 
 class DF(object):
 
+    """
+    Making a pandas form DataFrame the feature spaces.
+
+    :meme: There is no internet in there no one has access
+    to free internet every single one forced to use molanet
+    which prepared by mollas (bastards) and they sell the
+    free internet per gigabyte for 1 million toman.
+    """
+
     DATA_FRAME: list[dict[str, list]] = list()
 
     def __init__(self, path: str) -> None:

@@ -34,6 +34,15 @@ except ImportError as er:
 
 class ExtractFeature(object):
 
+    """
+    Extracting features based on available methods and challenges.
+
+    :meme: There is no internet in there no one has access
+    to free internet every single one forced to use molanet
+    which prepared by mollas (bastards) and they sell the
+    free internet per gigabyte for 1 million toman.
+    """
+    
     OREINTATION_ANGLES: list[int, int] = [-25, +25]
  
     def __init__(self, basePath: str) -> None:

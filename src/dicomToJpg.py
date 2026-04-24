@@ -31,7 +31,6 @@ class DicomToJpg(object):
         3: "pneumonia",
         1: "pneumonia",
         None: "unknown",
-        
     }
 
     def __init__(self, basePath: str, jsonName: str) -> None:
@@ -39,7 +38,7 @@ class DicomToJpg(object):
         Reading the path and finding the exact path of dicom files.
 
         :param path: base path of dicom files
-        :returns: None
+        :returns:
         """
 
         self.basePath: str = basePath
@@ -77,7 +76,7 @@ class DicomToJpg(object):
         Converting each dicom file to jpg format.
 
         :param filesPath: a list of path which must do process. 
-        :return: None
+        :return:
         """
 
         for _file in filesPath:
@@ -101,7 +100,7 @@ class DicomToJpg(object):
         Reducing the size of images to help the preprocessing.
 
         :param filesPath: a list of path which must do process. 
-        :return: None
+        :return:
         """
 
         for _file in filesPath:
@@ -114,8 +113,8 @@ class DicomToJpg(object):
         """
         Moving the files to related label directories.
 
-        :param: None
-        :return: None
+        :param:
+        :return:
         """
 
         with open(self.jsonPath) as jsonFile:
