@@ -6,6 +6,7 @@ try:
     from numpy.typing          import NDArray
     from sklearn.preprocessing import Normalizer
     from numpy                 import (
+        mean,
         prod,
         zeros,
         array,
@@ -22,6 +23,7 @@ try:
         medianBlur,
         warpAffine,
         ORB_create,
+        createCLAHE,
         BRISK_create,
         IMREAD_GRAYSCALE,
         getRotationMatrix2D,
@@ -52,17 +54,12 @@ class ExtractFeature(object):
         :param path: the image which feature must extract from it.
         :return:
         """
-
+        
         self.orb = ORB_create()
         self.norm = Normalizer()
         self.brisk = BRISK_create()
         self.basePath = basePath
-
-        self.LAPLACE_KERNEL: NDArray = array(
-            [[-1, -1, -1],
-             [-1,  9, -1],
-             [-1, -1, -1],]
-        )
+        self.clahe = createCLAHE(clipLimit=2.5, tileGridSize=(12, 12))
 
         self.FEATURE_TYPES: dict[str, object] = {
             "ORB": self.ORB,
@@ -93,11 +90,7 @@ class ExtractFeature(object):
 
             if path.exists(path_):
 
-                img = imread(path_, IMREAD_GRAYSCALE)
-                denoised = medianBlur(img, 5)
-                sharpened = filter2D(denoised, -1, self.LAPLACE_KERNEL)
-
-                return sharpened
+                return self.clahe.apply(imread(path_, IMREAD_GRAYSCALE))
 
             else:
                 raise Exception("Termination: Image path is not valid.")
@@ -105,23 +98,23 @@ class ExtractFeature(object):
         except Exception as er:
             print(er)
 
-    # def applyOrientation(self, image: NDArray, tMatrix: NDArray) -> NDArray:
-    #     """
-    #     Applying possible shearing on image while features were extracting.
+    def applyOrientation(self, image: NDArray, tMatrix: NDArray) -> NDArray:
+        """
+        Applying possible shearing on image while features were extracting.
 
-    #     :param image: The image which shearing must applied.
-    #     :parma tMatrix: The transformation matrix.
-    #     :return NDArray: The sheared image.
-    #     """
+        :param image: The image which shearing must applied.
+        :parma tMatrix: The transformation matrix.
+        :return NDArray: The sheared image.
+        """
 
-    #     result: list = list()
+        result: list = list()
 
-    #     for angeln in self.OREINTATION_ANGLES:
-    #         result.append(
-    #             warpAffine(src=image, m=tMatrix)
-    #         )
+        for angeln in self.OREINTATION_ANGLES:
+            result.append(
+                warpAffine(src=image, m=tMatrix)
+            )
 
-    #     return array(result)
+        return array(result)
     
     def HOG(self, label: str, patients: dict[str, str]) -> NDArray:
         """
@@ -133,9 +126,9 @@ class ExtractFeature(object):
         """
         
         path_: str = patients["path"]
-        data: list[int] = self.norm.fit_transform(
-            array(list(patients["data"].values())).reshape(1, -1),
-        )
+        data: list[int] = array(
+            list(patients["data"].values()),
+        ).reshape(1, -1)
 
         result: NDArray = hog(
             self.readImage(path_),
@@ -157,9 +150,9 @@ class ExtractFeature(object):
         """
 
         path_: str = patients["path"]
-        data: list[int] = self.norm.fit_transform(
-            array(list(patients["data"].values())).reshape(1, -1),
-        )
+        data: list[int] = array(
+            list(patients["data"].values()),
+        ).reshape(1, -1)
 
         _, result = self.orb.detectAndCompute(
             self.readImage(path_),
@@ -178,9 +171,9 @@ class ExtractFeature(object):
         """
 
         path_: str = patients["path"]
-        data: list[int] = self.norm.fit_transform(
-            array(list(patients["data"].values())).reshape(1, -1),
-        )
+        data: list[int] = array(
+            list(patients["data"].values()),
+        ).reshape(1, -1)
 
         result: NDArray = local_binary_pattern(
             self.readImage(path_),
@@ -203,11 +196,11 @@ class ExtractFeature(object):
         :param patients: The info related to patients. 
         :return NDArray: The features which extracted from image.
         """
-        
+
         path_: str = patients["path"]
-        data: list[int] = self.norm.fit_transform(
-            array(list(patients["data"].values())).reshape(1, -1),
-        )
+        data: list[int] = array(
+            list(patients["data"].values()),
+        ).reshape(1, -1)
 
         _, result = self.brisk.detectAndCompute(
             self.readImage(path_),
