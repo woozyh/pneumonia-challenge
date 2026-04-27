@@ -5,14 +5,21 @@ try:
     from sklearn.decomposition import PCA
     from pandas.core.generic   import NDFrameT
     from concurrent.futures    import ThreadPoolExecutor
+    from patentFreeFeatures    import ExtractFeature
     from numpy.typing          import NDArray
     from threading             import Lock
     from psutil                import cpu_count
     from pandas                import DataFrame
     from pickle                import dump
-    from getData               import MetaData
-    from patentFreeFeatures    import ExtractFeature
+    from json                  import dumps
+    from utils                 import MetaData
     from cuml                  import accel
+    from time                  import time
+    from tracemalloc           import (
+        stop,
+        start,
+        get_traced_memory,
+    )
     from numpy                 import (
         pad,
         vstack,
@@ -69,8 +76,11 @@ class DF(object):
 
             for fType in self.extractFeature.FEATURE_TYPES:
 
-                print(f"begin with {label} --- {fType}")
+                start()
+                self.startTime = time()
 
+                print(f"begin with {label} --- {fType}\t", end="")
+                
                 with ThreadPoolExecutor(max_workers=self.noCpus) as thread:
 
                     for cpu in range(self.noCpus):
@@ -81,7 +91,7 @@ class DF(object):
                             thread.submit(self.applyExtraction, fType, label, annotations[label][step*cpu:])
 
                 self.reduceSpace()
-                self.save(label, fType)
+                self.saveFeature(label, fType)
 
     def applyExtraction(self, fType: str, label: str, annotations: list[dict]) -> None:
         """
@@ -127,7 +137,7 @@ class DF(object):
         except Exception as er:
             print(er)
 
-    def save(self, label: str, fType: str) -> None:
+    def saveFeature(self, label: str, fType: str) -> None:
         """
         Storing the extracted features persistently.
 
@@ -136,8 +146,26 @@ class DF(object):
         :return:
         """
 
-        with open(f"{self.basePath}/dataset/df/{label}{fType}.woozy", "wb") as persist:
+        with open(f"{self.basePath}/dataset/df/{label}{fType}.pkl", "wb") as persist:
             dump(self.DATA_FRAME, persist)
+
+        _, memory = get_traced_memory()
+
+        with open(f"{self.basePath}/results/tables/featureExtraction.json", "a") as table:
+            table.write(
+                dumps(
+                    {
+                        "label": label,
+                        "fType": fType,
+                        "time": f"{time() - self.startTime: .0f}s",
+                        "memory": f"{memory / 2**20: .2f}MB",
+                        "feature": *self.DATA_FRAME.feature[0].shape,
+                    }
+                ) + "\n")
+
+        print(f"time: {time() - self.startTime: .0f}s, memory: {memory / 2**20: .2f}MB")
+
+        stop()
 
         # at the end of each iteration lets clean the memory
         self.DATA_FRAME = []
