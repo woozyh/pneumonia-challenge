@@ -69,8 +69,8 @@ class Regression(object):
 
             self.basePath: str = path_
 
-            if path.exists(f"{self.basePath}/dataset/df"):
-                self.frameNames: list[str] = [df for df in listdir(f"{path_}/dataset/df/") if df[0] != 'n']
+            if path.exists(f"{self.basePath}/dataset/df/regression"):
+                self.frameNames: list[str] = [df for df in listdir(f"{path_}/dataset/df/regression") if df[0] != 'n']
             else:
                 raise Exception("DataFrames not found check the path and be sure you build the dataset.")
 
@@ -152,9 +152,6 @@ class Regression(object):
         :return:
         """
 
-        lTest = lTest
-        lPredict = lPredict
-
         performanceParameters: dict[str, float] = {
             "model": mType,
             "featureType": fType,
@@ -166,7 +163,7 @@ class Regression(object):
             "IoU@0.5": "N/A",
         }
 
-        with open(f"{self.basePath}/results/tables/{mType}-{fType}.json", "a") as results:
+        with open(f"{self.basePath}/results/tables/regression.json", "a") as results:
             results.write(dumps(performanceParameters) + "\n")
 
         # after svaing the model and metadata must clear the vRam and reset gpu cache
@@ -408,10 +405,10 @@ class Regression(object):
         :return:
         """
 
-        with open(f"{self.basePath}/results/models/{fType}{mType}.pkl", "wb") as _model:
+        with open(f"{self.basePath}/results/models/regression/{fType}{mType}.pkl", "wb") as _model:
             dump(model, _model)
 
-
+o
 if __name__ == "__main__":
 
     basePath: str = "/home/woozy/mine/cvfinal"
