@@ -57,6 +57,7 @@ class DF(object):
         self.noCpus: int = cpu_count()
         self.basePath: str = path
         self.metaData: object = MetaData(path)
+        self.application: list = ["c",]
         self.extractFeature: object = ExtractFeature(path)
 
     def extract(self,) -> None:
@@ -68,30 +69,59 @@ class DF(object):
         """
 
         annotations: dict[str, list] = self.metaData.getAnnotations()
-        
-        for label in annotations:
 
-            noAnnotations: int = len(annotations[label])
-            step: int = noAnnotations // self.noCpus
+        for aType in self.application:
 
-            for fType in self.extractFeature.FEATURE_TYPES:
+            if aType == "c":
+                annotations = annotations["pneumonia"] + annotations["normal"]
 
-                start()
-                self.startTime = time()
-
-                print(f"begin with {label} --- {fType}\t", end="")
                 
-                with ThreadPoolExecutor(max_workers=self.noCpus) as thread:
+                noAnnotations: int = len(annotations)
+                step: int = noAnnotations // self.noCpus
 
-                    for cpu in range(self.noCpus):
+                for fType in self.extractFeature.FEATURE_TYPES:
+
+                        start()
+                        self.startTime = time()
+
+                        print(f"begin with {aType} --- {fType}\t", end="")
+                
+                        with ThreadPoolExecutor(max_workers=self.noCpus) as thread:
+
+                            for cpu in range(self.noCpus):
                         
-                        if cpu != (self.noCpus - 1):
-                            thread.submit(self.applyExtraction, fType, label, annotations[label][step*cpu:step*(cpu+1)])
-                        else:
-                            thread.submit(self.applyExtraction, fType, label, annotations[label][step*cpu:])
+                                if cpu != (self.noCpus - 1):
+                                    thread.submit(self.applyExtraction, fType, aType, annotations[step*cpu:step*(cpu+1)])
+                                else:
+                                    thread.submit(self.applyExtraction, fType, aType, annotations[step*cpu:])
 
-                self.reduceSpace()
-                self.saveFeature(label, fType)
+                        self.reduceSpace()
+                        self.saveFeature(aType, fType)
+            else:
+                
+                for label in annotations:
+
+                    noAnnotations: int = len(annotations[label])
+                    step: int = noAnnotations // self.noCpus
+
+                    for fType in self.extractFeature.FEATURE_TYPES:
+
+                        start()
+                        self.startTime = time()
+
+                        print(f"begin with {label} --- {fType}\t", end="")
+                
+                        with ThreadPoolExecutor(max_workers=self.noCpus) as thread:
+
+                            for cpu in range(self.noCpus):
+                        
+                                if cpu != (self.noCpus - 1):
+                                    thread.submit(self.applyExtraction, fType, label, annotations[label][step*cpu:step*(cpu+1)])
+                                else:
+                                    thread.submit(self.applyExtraction, fType, label, annotations[label][step*cpu:])
+
+                        self.reduceSpace()
+                        self.saveFeature(label, fType)
 
     def applyExtraction(self, fType: str, label: str, annotations: list[dict]) -> None:
         """
@@ -159,7 +189,7 @@ class DF(object):
                         "fType": fType,
                         "time": f"{time() - self.startTime: .0f}s",
                         "memory": f"{memory / 2**20: .2f}MB",
-                        "feature": *self.DATA_FRAME.feature[0].shape,
+                        "feature": self.DATA_FRAME.feature[0].shape if not self.DATA_FRAME.empty  else 0,
                     }
                 ) + "\n")
 

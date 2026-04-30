@@ -6,7 +6,6 @@ try:
     from numpy.typing          import NDArray
     from sklearn.preprocessing import Normalizer
     from numpy                 import (
-        mean,
         prod,
         zeros,
         array,
@@ -61,27 +60,24 @@ class ExtractFeature(object):
         self.basePath = basePath
         self.clahe = createCLAHE(clipLimit=2.5, tileGridSize=(12, 12))
 
+        self.LABELS: dict[str, int] = {
+            "normal": 0,
+            "pneumonia": 1,
+        }
         self.FEATURE_TYPES: dict[str, object] = {
-            "ORB": self.ORB,
-            "LBP": self.LBP,
+            #"ORB": self.ORB,
+            #"LBP": self.LBP,
             "HOG": self.HOG,
-            "BRISK": self.BRISK,
+            #"BRISK": self.BRISK,
         }
 
-        self.FEATURE_DIM: dict[str, list[int, int]] = {
-            "ORB": [0, 0],
-            "LBP": [0, 0],
-            "HOG": [0, 0],
-            "BRISK": [0, 0],
-        } # list[int, int]: [maxSample, maxFeature]
-        
-    def readImage(self, imagePath: str) -> NDArray | None:
+    def readImage(self, aType: str, data: NDArray, imagePath: str) -> NDArray | None:
         """
         Reading image with constant args.
 
-        "param imagePath": The secondary path of image which must be
+        :param imagePath: The secondary path of image which must be
         combined with self.basePath.
-        "return NDArray": Turning back the read image.
+        :return NDArray: Turning back the read image.
         """
 
         try:
@@ -90,7 +86,12 @@ class ExtractFeature(object):
 
             if path.exists(path_):
 
-                return self.clahe.apply(imread(path_, IMREAD_GRAYSCALE))
+                img = self.clahe.apply(imread(path_, IMREAD_GRAYSCALE))
+
+                if aType == "c":
+                    return img[data[0]: data[0]+data[2], data[1]: data[1]+data[3]]
+                else:
+                    return img
 
             else:
                 raise Exception("Termination: Image path is not valid.")
@@ -130,14 +131,28 @@ class ExtractFeature(object):
             list(patients["data"].values()),
         ).reshape(1, -1)
 
-        result: NDArray = hog(
-            self.readImage(path_),
-            orientations=9,
-            pixels_per_cell=(64, 64),
-            cells_per_block=(2, 2),
-            feature_vector=True,
-        ).reshape(1, -1)
+        # applying the crop approach with random size is not a good idea soo pass is to garbage.
+        if label == "c":
+            result: NDArray = hog(
+                self.readImage("r", data[0], path_),
+                orientations=9,
+                pixels_per_cell=(64, 64),
+                cells_per_block=(2, 2),
+                feature_vector=True,
+            ).reshape(1, -1)
 
+            return result.reshape(1, -1) if result is not None else zeros(1764).reshape(1, -1), self.LABELS[path_.split("/")[1]]
+            
+        else:
+
+            result: NDArray = hog(
+                self.readImage(label, path_),
+                orientations=9,
+                pixels_per_cell=(64, 64),
+                cells_per_block=(2, 2),
+                feature_vector=True,
+            ).reshape(1, -1)
+        
         return result.reshape(1, -1) if result is not None else zeros(1764).reshape(1, -1), data
 
     def ORB(self, label: str, patients: dict[str, str]) -> NDArray:
@@ -155,11 +170,15 @@ class ExtractFeature(object):
         ).reshape(1, -1)
 
         _, result = self.orb.detectAndCompute(
-            self.readImage(path_),
+            self.readImage(label, data[0], path_),
             None,
         )
 
-        return median(result, axis=0).reshape(1, -1) if result is not None else zeros(32).reshape(1, -1), data
+        if label == "c":
+            return median(result, axis=0).reshape(1, -1) if result is not None else zeros(32).reshape(1, -1), self.LABELS[path_.split("/")[1]]
+            
+        else:
+            return median(result, axis=0).reshape(1, -1) if result is not None else zeros(32).reshape(1, -1), data
 
     def LBP(self, label: str, patients: dict[str, str]) -> NDArray:
         """
@@ -176,7 +195,7 @@ class ExtractFeature(object):
         ).reshape(1, -1)
 
         result: NDArray = local_binary_pattern(
-            self.readImage(path_),
+            self.readImage(label, data[0], path_),
             P=16,
             R=2,
             method="uniform",
@@ -186,7 +205,11 @@ class ExtractFeature(object):
 
         hist, _ = histogram(result, n_bins, range=(0, 256))
 
-        return (hist / hist.sum()).reshape(1, -1)  if result is not None else zeros(59).reshape(1, -1), data
+        if label == "c":
+            return (hist / hist.sum()).reshape(1, -1) if result is not None else zeros(59).reshape(1, -1), self.LABELS[path_.split("/")[1]]
+            
+        else:
+            return (hist / hist.sum()).reshape(1, -1)  if result is not None else zeros(59).reshape(1, -1), data
 
     def BRISK(self, label: str, patients: dict[str, str]) -> NDArray:
         """
@@ -203,9 +226,13 @@ class ExtractFeature(object):
         ).reshape(1, -1)
 
         _, result = self.brisk.detectAndCompute(
-            self.readImage(path_),
+            self.readImage(label, data[0], path_),
             None,
         )
 
-        return median(result, axis=0).reshape(1, -1) if result is not None else zeros(64).reshape(1, -1), data
-    
+        if label == "c":
+            return median(result, axis=0).reshape(1, -1) if result is not None else zeros(64).reshape(1, -1), self.LABELS[path_.split("/")[1]]
+            
+        else:
+            return median(result, axis=0).reshape(1, -1) if result is not None else zeros(64).reshape(1, -1), data
+
