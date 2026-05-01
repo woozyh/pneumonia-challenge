@@ -213,3 +213,11 @@ dataset/**
 # avoiding the /proposal
 proposal/
 proposal/**
+
+# avoiding the results
+results/
+results/**
+
+# avoiding the tildas
+*~
+
