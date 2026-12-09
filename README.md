@@ -8,7 +8,7 @@ Classifies chest X-rays for pneumonia using handcrafted, patent-free image featu
 
 ## Repository Structure
 
-.
+```
 ├── notebooks/          # Experiments and analysis
 ├── results/tables/     # Evaluation results
 ├── src/                # Feature extraction, training, evaluation
@@ -16,7 +16,7 @@ Classifies chest X-rays for pneumonia using handcrafted, patent-free image featu
 ├── .gitignore
 ├── LICENSE
 └── README.md
-
+```
 ## Requirements
 
 pip install -r requirements.txt
