@@ -215,8 +215,8 @@ proposal/
 proposal/**
 
 # avoiding the results
-results/
-results/**
+#results/
+#results/**
 
 # avoiding the tildas
 *~
