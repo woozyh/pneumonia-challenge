@@ -1,0 +1,93 @@
+{"label": "pneumonia", "fType": "ORB", "time": " 10s", "memory": " 11.90MB", "feature": [4614]}
+{"label": "pneumonia", "fType": "LBP", "time": " 87s", "memory": " 21.46MB", "feature": [4614]}
+{"label": "pneumonia", "fType": "HOG", "time": " 57s", "memory": " 431.99MB", "feature": [4614]}
+{"label": "pneumonia", "fType": "BRISK", "time": " 23s", "memory": " 13.95MB", "feature": [4614]}
+{"label": "normal", "fType": "ORB", "time": " 3s", "memory": " 2.97MB", "feature": [1132]}
+{"label": "normal", "fType": "LBP", "time": " 21s", "memory": " 17.49MB", "feature": [1132]}
+{"label": "normal", "fType": "HOG", "time": " 14s", "memory": " 116.06MB", "feature": [1132]}
+{"label": "normal", "fType": "BRISK", "time": " 5s", "memory": " 3.22MB", "feature": [1132]}
+{"aType": "c", "label": "pneumonia", "fType": "ORB", "time": " 0s", "memory": " 0.05MB", "feature": [0]}
+{"aType": "c", "label": "pneumonia", "fType": "LBP", "time": " 0s", "memory": " 2.46MB", "feature": [0]}
+{"aType": "c", "label": "pneumonia", "fType": "HOG", "time": " 0s", "memory": " 4.86MB", "feature": [0]}
+{"aType": "c", "label": "pneumonia", "fType": "BRISK", "time": " 0s", "memory": " 1.06MB", "feature": [0]}
+{"aType": "c", "label": "normal", "fType": "ORB", "time": " 0s", "memory": " 0.02MB", "feature": [0]}
+{"aType": "c", "label": "normal", "fType": "LBP", "time": " 0s", "memory": " 2.71MB", "feature": [0]}
+{"aType": "c", "label": "normal", "fType": "HOG", "time": " 0s", "memory": " 5.39MB", "feature": [0]}
+{"aType": "c", "label": "normal", "fType": "BRISK", "time": " 0s", "memory": " 1.53MB", "feature": [0]}
+{"aType": "c", "label": "pneumonia", "fType": "ORB", "time": " 0s", "memory": " 0.05MB", "feature": [0]}
+{"aType": "c", "label": "pneumonia", "fType": "LBP", "time": " 0s", "memory": " 0.03MB", "feature": [0]}
+{"aType": "c", "label": "pneumonia", "fType": "HOG", "time": " 0s", "memory": " 0.03MB", "feature": [0]}
+{"aType": "c", "label": "pneumonia", "fType": "BRISK", "time": " 0s", "memory": " 0.03MB", "feature": [0]}
+{"aType": "c", "label": "normal", "fType": "ORB", "time": " 0s", "memory": " 0.02MB", "feature": [0]}
+{"aType": "c", "label": "normal", "fType": "LBP", "time": " 0s", "memory": " 0.02MB", "feature": [0]}
+{"aType": "c", "label": "normal", "fType": "HOG", "time": " 0s", "memory": " 0.02MB", "feature": [0]}
+{"aType": "c", "label": "normal", "fType": "BRISK", "time": " 0s", "memory": " 0.02MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "ORB", "time": " 0s", "memory": " 0.05MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "LBP", "time": " 0s", "memory": " 0.04MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "HOG", "time": " 0s", "memory": " 0.04MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "BRISK", "time": " 0s", "memory": " 0.03MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "ORB", "time": " 0s", "memory": " 0.05MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "LBP", "time": " 0s", "memory": " 0.04MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "HOG", "time": " 0s", "memory": " 0.04MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "BRISK", "time": " 0s", "memory": " 0.03MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "ORB", "time": " 0s", "memory": " 0.05MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "LBP", "time": " 0s", "memory": " 1.90MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "HOG", "time": " 0s", "memory": " 3.60MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "BRISK", "time": " 0s", "memory": " 1.55MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "ORB", "time": " 0s", "memory": " 0.05MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "LBP", "time": " 0s", "memory": " 2.53MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "HOG", "time": " 0s", "memory": " 4.03MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "BRISK", "time": " 0s", "memory": " 1.32MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "ORB", "time": " 0s", "memory": " 0.05MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "LBP", "time": " 0s", "memory": " 2.29MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "HOG", "time": " 0s", "memory": " 4.27MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "BRISK", "time": " 0s", "memory": " 1.57MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "ORB", "time": " 0s", "memory": " 0.05MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "LBP", "time": " 0s", "memory": " 2.29MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "HOG", "time": " 0s", "memory": " 5.45MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "BRISK", "time": " 0s", "memory": " 2.07MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "ORB", "time": " 0s", "memory": " 0.05MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "LBP", "time": " 0s", "memory": " 2.53MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "HOG", "time": " 0s", "memory": " 3.76MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "BRISK", "time": " 0s", "memory": " 1.04MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "ORB", "time": " 0s", "memory": " 0.05MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "LBP", "time": " 0s", "memory": " 2.53MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "HOG", "time": " 0s", "memory": " 5.13MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "BRISK", "time": " 0s", "memory": " 1.55MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "ORB", "time": " 0s", "memory": " 0.05MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "LBP", "time": " 0s", "memory": " 2.25MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "HOG", "time": " 0s", "memory": " 5.45MB", "feature": [0]}
+{"aType": "c", "label": "classification", "fType": "BRISK", "time": " 0s", "memory": " 2.07MB", "feature": [0]}
+{"label": "classification", "fType": "ORB", "time": " 12s", "memory": " 22.93MB", "feature": [1, 32]}
+{"label": "classification", "fType": "LBP", "time": " 15s", "memory": " 1638.50MB", "feature": [1, 16800]}
+{"label": "classification", "fType": "HOG", "time": " 0s", "memory": " 5.70MB", "feature": [1]}
+{"label": "classification", "fType": "BRISK", "time": " 5s", "memory": " 19.62MB", "feature": [1, 64]}
+{"label": "classification", "fType": "ORB", "time": " 5s", "memory": " 20.00MB", "feature": [1, 32]}
+{"label": "classification", "fType": "LBP", "time": " 15s", "memory": " 1638.49MB", "feature": [1, 30210]}
+{"label": "classification", "fType": "HOG", "time": " 0s", "memory": " 5.45MB", "feature": [1]}
+{"label": "classification", "fType": "BRISK", "time": " 5s", "memory": " 19.77MB", "feature": [1, 59]}
+{"label": "classification", "fType": "ORB", "time": " 5s", "memory": " 20.12MB", "feature": [1, 32]}
+{"label": "classification", "fType": "ORB", "time": " 5s", "memory": " 19.91MB", "feature": [1, 32]}
+{"label": "classification", "fType": "LBP", "time": " 0s", "memory": " 2.86MB", "feature": 0}
+{"label": "classification", "fType": "HOG", "time": " 35s", "memory": " 56.51MB", "feature": [1, 1080]}
+{"label": "classification", "fType": "BRISK", "time": " 5s", "memory": " 19.28MB", "feature": [1, 59]}
+{"label": "classification", "fType": "ORB", "time": " 20s", "memory": " 11.04MB", "feature": [32]}
+{"label": "classification", "fType": "LBP", "time": " 0s", "memory": " 3.38MB", "feature": 0}
+{"label": "classification", "fType": "HOG", "time": " 37s", "memory": " 56.54MB", "feature": [1, 882]}
+{"label": "classification", "fType": "BRISK", "time": " 6s", "memory": " 10.16MB", "feature": [1, 59]}
+{"label": "classification", "fType": "LBP", "time": " 0s", "memory": " 2.26MB", "feature": 0}
+{"label": "pneumonia", "fType": "LBP", "time": " 87s", "memory": " 21.61MB", "feature": [59]}
+{"label": "normal", "fType": "LBP", "time": " 22s", "memory": " 17.49MB", "feature": [59]}
+{"label": "c", "fType": "LBP", "time": " 14s", "memory": " 14.60MB", "feature": [59]}
+{"label": "c", "fType": "ORB", "time": " 5s", "memory": " 11.04MB", "feature": [32]}
+{"label": "c", "fType": "LBP", "time": " 14s", "memory": " 10.17MB", "feature": [59]}
+{"label": "c", "fType": "HOG", "time": " 35s", "memory": " 56.53MB", "feature": [1, 504]}
+{"label": "c", "fType": "BRISK", "time": " 5s", "memory": " 10.15MB", "feature": [1, 59]}
+{"label": "c", "fType": "BRISK", "time": " 5s", "memory": " 15.29MB", "feature": [64]}
+{"label": "c", "fType": "HOG", "time": " 11s", "memory": " 52.62MB", "feature": [1, 1512]}
+{"label": "c", "fType": "HOG", "time": " 6s", "memory": " 7.04MB", "feature": [1, 108]}
+{"label": "c", "fType": "HOG", "time": " 0s", "memory": " 4.64MB", "feature": [1, 72]}
+{"label": "c", "fType": "HOG", "time": " 128s", "memory": " 777.00MB", "feature": [1, 8064]}
+{"label": "c", "fType": "HOG", "time": " 0s", "memory": " 5.42MB", "feature": [1]}
+{"label": "c", "fType": "HOG", "time": " 0s", "memory": " 0.05MB", "feature": 0}
+{"label": "c", "fType": "HOG", "time": " 70s", "memory": " 508.38MB", "feature": [1764]}
